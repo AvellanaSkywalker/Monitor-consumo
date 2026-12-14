@@ -1,4 +1,4 @@
-﻿<script setup>
+<script setup>
 import { computed, ref, watch } from 'vue'
 import { entrenarRegresion } from '../regresion.js'
 import { usarMediciones } from '../mediciones.js'
@@ -42,7 +42,7 @@ watch([desde, hasta], () => { pagina.value = 0 })
   <div v-if="filas.length && !verTabla" class="grafica"><svg viewBox="0 0 800 220" role="img" aria-label="Temperatura media y energía del pico por día">
   <text x="5" y="16">kWh</text><g v-for="i in [0,1,2,3]"><line x1="54" x2="776" :y1="175-i*50" :y2="175-i*50"></line><text x="45" text-anchor="end" :y="179-i*50">{{ (alto*i/3).toFixed(2) }}</text></g>
   <text x="54" y="200">{{ minT }}°</text><text x="776" y="200" text-anchor="end">{{ maxT }}°</text><text x="405" y="204" text-anchor="middle">Temperatura media (°C)</text>
-  <circle v-for="f in filas" :cx="54+722*(jornadas[f].temperatura-minT)/(maxT-minT)" :cy="175-150*jornadas[f].energia/alto" r="4" fill="#167451" opacity=".7"><title>{{ f }} · {{ jornadas[f].energia.toFixed(6) }} kWh</title></circle></svg></div>
+  <circle v-for="f in filas" :cx="54+722*(jornadas[f].temperatura-minT)/(maxT-minT)" :cy="175-150*jornadas[f].energia/alto" r="4" fill="var(--rojo)" opacity=".7"><title>{{ f }} · {{ jornadas[f].energia.toFixed(6) }} kWh</title></circle></svg></div>
   <p v-if="!filas.length">Amplía el intervalo para encontrar días con mediciones completas.</p>
   <div v-if="verTabla && filas.length"><table><thead><tr><th>Fecha</th><th>Temperatura media (°C)</th><th>Energía del pico (kWh)</th></tr></thead><tbody><tr v-for="f in visibles" :key="f"><td>{{ f }}</td><td>{{ jornadas[f].temperatura.toFixed(2) }}</td><td>{{ jornadas[f].energia.toFixed(6) }}</td></tr></tbody></table>
     <div class="paginacion">
